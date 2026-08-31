@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giảng viên Siu Nam Trân - Ngôn ngữ Trung Quốc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1b365d; /* Academic Navy Blue */
+            --secondary-color: #c5a059; /* Classic Gold/Bronze */
+            --bg-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: var(--font-heading);
+        }
+
+        /* Navbar Style */
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .navbar-brand, .nav-link {
+            color: #ffffff !important;
+        }
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Hero Section (Trang Chủ) */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(27, 54, 93, 0.95), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: white;
+            padding: 100px 0 80px 0;
+        }
+        .hero-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        /* Custom Buttons */
+        .btn-academic {
+            background-color: var(--secondary-color);
+            color: #fff;
+            font-weight: 500;
+            border: none;
+            padding: 10px 24px;
+            transition: all 0.3s;
+        }
+        .btn-academic:hover {
+            background-color: #b08d46;
+            color: #fff;
+        }
+        .btn-outline-academic {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        .btn-outline-academic:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+        }
+
+        /* Section Headings */
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Card Customization */
+        .academic-card {
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .academic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 4px;
+            height: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #e2e8f0;
+        }
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#trang-chu">
+                <i class="fa-solid fa-graduation-cap me-2"></i>GV. Siu Nam Trân
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-3 text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-ul navbar-nav ms-auto text-uppercase fs-7">
+                    <li class="nav-item"><a class="nav-link" href="#trang-chu">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gioi-thieu">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#khoa-hoc">Khóa học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tien-do">Tiến độ sinh viên</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lo-trinh">Lộ trình học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="trang-chu" class="hero-section text-center text-md-start">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Giảng viên Siu Nam Trân" class="hero-img shadow">
+                </div>
+                <div class="col-md-8">
+                    <span class="badge bg-warning text-dark mb-2 px-3 py-2 text-uppercase fw-bold">Giảng viên Đại học</span>
+                    <h1 class="display-5 fw-bold mb-2">Siu Nam Trân</h1>
+                    <h3 class="h4 text-light fw-light mb-3">Chuyên gia Chuyên môn Ngôn ngữ Trung Quốc</h3>
+                    <p class="lead mb-4 opacity-90" style="max-width: 650px;">
+                        Chào mừng bạn đến với không gian học thuật cá nhân. Nơi kết nối tri thức, chia sẻ phương pháp học tập Ngôn ngữ Trung Quốc hiệu quả, chuẩn hóa và bài bản dành cho thế hệ trẻ.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
+                        <a href="#khoa-hoc" class="btn btn-academic"><i class="fa-solid fa-book-open me-2"></i>Khám phá khóa học</a>
+                        <a href="#lien-he" class="btn btn-outline-academic"><i class="fa-solid fa-envelope me-2"></i>Liên hệ trực tiếp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gioi-thieu" class="py-5">
+        <div class="container py-4">
+            <h2 class="text-center section-title">GIỚI THIỆU GIẢNG VIÊN</h2>
+            <div class="row g-4 align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h3 class="h4 mb-3 text-primary-color" style="color: var(--primary-color);">Thông tin chung</h3>
+                    <p class="text-justify lh-lg">
+                        Tôi là <strong>Siu Nam Trân</strong>, hiện đang làm giảng viên trực tiếp giảng dạy ngành <strong>Ngôn ngữ Trung Quốc</strong>. 
+                        Với đam mê sâu sắc dành cho ngôn ngữ và văn hóa Trung Hoa, tôi luôn nỗ lực ứng dụng các phương pháp giảng dạy hiện đại, tương tác cao giúp sinh viên không chỉ nắm vững lý thuyết mà còn tự tin sử dụng tiếng Trung trong môi trường thực tế và làm việc chuyên nghiệp.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-4 rounded shadow-sm" style="background-color: var(--bg-light); border-top: 3px solid var(--secondary-color);">
+                        <ul class="list-unstyled mb-0 lh-lg">
+                            <li class="mb-2"><i class="fa-solid fa-user-check me-2 text-warning"></i><strong>Họ và tên:</strong> Siu Nam Trân</li>
+                            <li class="mb-2"><i class="fa-solid fa-briefcase me-2 text-warning"></i><strong>Chức danh:</strong> Giảng viên Ngôn ngữ</li>
+                            <li class="mb-2"><i class="fa-solid fa-award me-2 text-warning"></i><strong>Chuyên môn:</strong> Ngôn ngữ & Văn hóa Trung Quốc</li>
+                            <li class="mb-2"><i class="fa-solid fa-clock-rotate-left me-2 text-warning"></i><strong>Kinh nghiệm giảng dạy:</strong> 5 năm liên tục</li>
+                            <li><i class="fa-solid fa-compass me-2 text-warning"></i><strong>Định hướng:</strong> Lấy sinh viên làm trung tâm, kết hợp thực hành giao tiếp và ôn luyện chứng chỉ chuẩn hóa (HSK / HSKK).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="highlight-box shadow-sm">
+                        <div class="fs-2 text-primary mb-2" style="color: var(--primary-color) !important;"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h4 class="h5 fw-bold">Phương Pháp Hiện Đại</h4>
+                        <p class="mb-0 text-muted fs-6">Áp dụng sơ đồ tư duy, đóng vai tình huống và thực hành trực tiếp qua các chủ đề đời sống & thương mại.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-box shadow-sm">
+                        <div class="fs-2 text-primary mb-2" style="color: var(--primary-color) !important;"><i class="fa-solid fa-chart-line"></i></div>
+                        <h4 class="h5 fw-bold">Theo Sát Tiến Độ</h4>
+                        <p class="mb-0 text-muted fs-6">Đánh giá sinh viên định kỳ qua hệ thống chỉ số năng lực rõ ràng, đảm bảo chuẩn đầu ra đồng đều.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-box shadow-sm">
+                        <div class="fs-2 text-primary mb-2" style="color: var(--primary-color) !important;"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h4 class="h5 fw-bold">Tận Tâm & Đồng Hành</h4>
+                        <p class="mb-0 text-muted fs-6">Luôn lắng nghe, hỗ trợ giải đáp thắc mắc và tư vấn lộ trình học tập tối ưu cho từng cá nhân.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="khoa-hoc" class="py-5 bg-light">
+        <div class="container py-4">
+            <h2 class="text-center section-title">CÁC KHÓA HỌC ĐANG GIẢNG DẠY</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card academic-card shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="badge bg-primary mb-2">Trình độ Sơ cấp</span>
+                            <h3 class="h5 card-title fw-bold">Tiếng Trung Cơ Bản (HSK 1 - HSK 2)</h3>
+                            <p class="card-text text-muted small mb-2"><strong>Đối tượng:</strong> Sinh viên mới bắt đầu, người mất gốc muốn học bài bản từ đầu.</p>
+                            <p class="card-text fs-6">Khóa học trang bị nền tảng ngữ âm (Pinyin), nét chữ Hán căn bản và từ vựng thông dụng.</p>
+                            <hr>
+                            <h4 class="h6 fw-bold mb-2"><i class="fa-solid fa-list-check me-2 text-warning"></i>Nội dung chính:</h4>
+                            <ul class="small text-muted ps-3 mb-0">
+                                <li>Nắm vững hệ thống phiên âm Pinyin & Quy tắc viết chữ Hán.</li>
+                                <li>Giao tiếp các chủ đề cơ bản: Chào hỏi, bản thân, gia đình, mua sắm.</li>
+                                <li>Tích lũy 300 - 500 từ vựng cốt lõi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card academic-card shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="badge bg-success mb-2">Trình độ Trung cấp</span>
+                            <h3 class="h5 card-title fw-bold">Tiếng Trung Trung Cấp (HSK 3 - HSK 4)</h3>
+                            <p class="card-text text-muted small mb-2"><strong>Đối tượng:</strong> Sinh viên đã có nền tảng sơ cấp, muốn nâng cao phản xạ & ngữ pháp.</p>
+                            <p class="card-text fs-6">Phát triển toàn diện 4 kỹ năng, củng cố ngữ pháp phức hợp và tăng cường khả năng diễn đạt.</p>
+                            <hr>
+                            <h4 class="h6 fw-bold mb-2"><i class="fa-solid fa-list-check me-2 text-warning"></i>Nội dung chính:</h4>
+                            <ul class="small text-muted ps-3 mb-0">
+                                <li>Thực hành hội thoại theo chủ đề công việc, du lịch, đời sống.</li>
+                                <li>Rèn luyện kỹ năng đọc hiểu đoạn văn dài & viết ngắn.</li>
+                                <li>Luyện giải đề HSK 3 - HSK 4 chuẩn khung khảo thí.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card academic-card shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="badge bg-warning text-dark mb-2">Chuyên sâu</span>
+                            <h3 class="h5 card-title fw-bold">Tiếng Trung Thương Mại & Giao Tiếp</h3>
+                            <p class="card-text text-muted small mb-2"><strong>Đối tượng:</strong> Sinh viên năm cuối, người đi làm cần ứng dụng trong môi trường doanh nghiệp.</p>
+                            <p class="card-text fs-6">Tập trung vào kỹ năng làm việc thực tế, thư tín thương mại và đàm phán hợp đồng.</p>
+                            <hr>
+                            <h4 class="h6 fw-bold mb-2"><i class="fa-solid fa-list-check me-2 text-warning"></i>Nội dung chính:</h4>
+                            <ul class="small text-muted ps-3 mb-0">
+                                <li>Từ vựng chuyên ngành Kinh tế, Xuất nhập khẩu, Văn phòng.</li>
+                                <li>Kỹ năng viết Email, báo cáo và thuyết trình bằng tiếng Trung.</li>
+                                <li>Văn hóa ứng xử và giao tiếp trên bàn đàm phán.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tien-do" class="py-5">
+        <div class="container py-4">
+            <h2 class="text-center section-title">TIẾN ĐỘ HỌC TẬP CỦA SINH VIÊN</h2>
+            <p class="text-center text-muted mb-5">Thống kê mức độ thành thạo trung bình các kỹ năng của sinh viên theo đánh giá kỳ gần nhất.</p>
+            
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <div class="p-3 bg-white border rounded shadow-sm">
+                        <canvas id="skillsChart" style="max-height: 380px;"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="p-4 bg-light rounded border">
+                        <h3 class="h5 fw-bold mb-3 text-primary-color" style="color: var(--primary-color);">
+                            <i class="fa-solid fa-chart-pie me-2"></i>Đánh giá Tiến độ Tổng thể
+                        </h3>
+                        <p class="small text-muted">Tỷ lệ hoàn thành mục tiêu học tập trung bình toàn khóa:</p>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between font-weight-bold mb-1">
+                                <span>Mức độ đạt chuẩn đầu ra:</span>
+                                <span class="fw-bold text-primary">75%</span>
+                            </div>
+                            <div class="progress" style="height: 22px;">
+                                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info small mb-0 mt-4">
+                            <i class="fa-solid fa-circle-info me-1"></i>
+                            <strong>Ghi chú từ giảng viên:</strong> Kỹ năng Nghe, Đọc và Từ vựng đạt mức khá giỏi (80%). Kỹ năng Viết (65%) và Nói (70%) sẽ tiếp tục được tăng cường trong các giờ bổ trợ chuyên sâu.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lo-trinh" class="py-5 bg-light">
+        <div class="container py-4">
+            <h2 class="text-center section-title">LỘ TRÌNH HỌC TẬP TIẾNG TRUNG</h2>
+            <p class="text-center text-muted mb-4">Sơ đồ tổng quan đường hướng phát triển năng lực từ cơ bản đến nâng cao.</p>
+            
+            <div class="mermaid shadow-sm">
+                flowchart TD
+                    A[Giai đoạn 1: Cơ Bản - HSK 1 & 2] --> B[Giai đoạn 2: Trung Cấp - HSK 3 & 4]
+                    B --> C[Giai đoạn 3: Nâng Cao - HSK 5 & 6]
+                    C --> D[Giai đoạn 4: Ứng Dụng Chuyên Nghiệp]
+
+                    subgraph A [Giai đoạn 1: Cơ Bản]
+                        A1(Phát âm Pinyin chuẩn)
+                        A2(Chữ Hán căn bản)
+                        A3(Giao tiếp sinh hoạt hàng ngày)
+                    end
+
+                    subgraph B [Giai đoạn 2: Trung Cấp]
+                        B1(Mở rộng từ vựng & Ngữ pháp)
+                        B2(Hội thoại phản xạ tự nhiên)
+                        B3(Đọc hiểu văn bản trung bình)
+                    end
+
+                    subgraph C [Giai đoạn 3: Nâng Cao]
+                        C1(Từ vựng chuyên sâu & Thành ngữ)
+                        C2(Viết luận & Thuyết trình)
+                        C3(Biên phiên dịch cơ bản)
+                    end
+
+                    subgraph D [Giai đoạn 4: Ứng Dụng]
+                        D1(Tiếng Trung Thương Mại)
+                        D2(Dịch thuật chuyên ngành)
+                        D3(Du học & Làm việc doanh nghiệp)
+                    end
+
+                    style A fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
+                    style B fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+                    style C fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+                    style D fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+            </div>
+        </div>
+    </section>
+
+    <section id="lien-he" class="py-5">
+        <div class="container py-4">
+            <h2 class="text-center section-title">LIÊN HỆ VỚI GIẢNG VIÊN</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow-sm p-4 border-0 rounded-3">
+                        <div id="alert-container"></div>
+                        <form id="contactForm" novalidate>
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label fw-bold">Họ và tên <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Nguyễn Văn A" required>
+                                <div class="invalid-feedback">Vui lòng nhập họ và tên của bạn.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-bold">Địa chỉ thư điện tử (Email) <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" placeholder="example@domain.com" required>
+                                <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label fw-bold">Lời nhắn <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Nhập nội dung tin nhắn hoặc câu hỏi dành cho giảng viên..." required></textarea>
+                                <div class="invalid-feedback">Vui lòng nhập nội dung lời nhắn.</div>
+                            </div>
+                            <button type="submit" id="submitBtn" class="btn btn-academic w-100 py-2 fs-6">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Gửi thư liên hệ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-5">
+                    <h5 class="fw-bold text-white mb-3">GV. SIU NAM TRÂN</h5>
+                    <p class="small opacity-75">
+                        Chuyên gia giảng dạy Ngôn ngữ Trung Quốc. Luôn hướng tới phương pháp giáo dục hiện đại, truyền cảm hứng và xây dựng nền tảng tri thức vững chắc cho sinh viên.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-white mb-3">THÔNG TIN LIÊN HỆ</h5>
+                    <ul class="list-unstyled small opacity-75 lh-lg">
+                        <li><i class="fa-solid fa-user me-2"></i>Chức danh: Giảng viên</li>
+                        <li><i class="fa-solid fa-envelope me-2"></i>Email: siunamtran.lecturer@gmail.com</li>
+                        <li><i class="fa-solid fa-building-columns me-2"></i>Khoa Ngôn ngữ & Văn hóa Trung Quốc</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="fw-bold text-white mb-3">KẾT NỐI</h5>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#"><i class="fa-solid fa-globe"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small opacity-75">
+                <p class="mb-0">&copy; 2026 Website Cá Nhân Giảng Viên Siu Nam Trân. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+
+    <script>
+        // 1. Cấu hình Chart.js cho Tiến độ học tập
+        const ctx = document.getElementById('skillsChart').getContext('2d');
+        const skillsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Nghe', 'Nói', 'Đọc', 'Viết', 'Từ vựng'],
+                datasets: [{
+                    label: 'Mức độ thành thạo (%)',
+                    data: [80, 70, 80, 65, 80],
+                    backgroundColor: [
+                        'rgba(27, 54, 93, 0.85)',
+                        'rgba(197, 160, 89, 0.85)',
+                        'rgba(27, 54, 93, 0.85)',
+                        'rgba(220, 53, 69, 0.85)',
+                        'rgba(197, 160, 89, 0.85)'
+                    ],
+                    borderColor: [
+                        '#1b365d',
+                        '#c5a059',
+                        '#1b365d',
+                        '#dc3545',
+                        '#c5a059'
+                    ],
+                    borderWidth: 1.5,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) { return value + "%"; }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) { return ' Mức độ thành thạo: ' + context.raw + '%'; }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Xử lý Form Liên hệ & Gửi dữ liệu tới Google Apps Script Backend
+        const form = document.getElementById('contactForm');
+        const alertContainer = document.getElementById('alert-container');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // THAY THẾ URL DƯỚI ĐÂY BẰNG WEB APP URL CỦA BẠN SAU KHI DEPLOY GOOGLE APPS SCRIPT
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyFJoBvHlbqt-j_0X1qbKzmTI12SZsZKinSmBH5yL0jcijcZ-YOiPNvhUxMzJuaq-YHqQ/exec";
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alertContainer.innerHTML = '';
+
+            // Kiểm tra Validation của Form
+            if (!form.checkValidity()) {
+                e.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            form.classList.add('was-validated');
+
+            // Lấy dữ liệu
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Đổi trạng thái Nút bấm
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Đang gửi...`;
+
+            // Gửi dữ liệu qua API
+            fetch(GAS_WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Sử dụng no-cors để gửi thành công tới GAS
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName: fullName, email: email, message: message })
+            })
+            .then(() => {
+                // Hiển thị thông báo thành công
+                alertContainer.innerHTML = `
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i>
+                        <strong>Cảm ơn bạn!</strong> Thư liên hệ của bạn đã được gửi thành công. Giảng viên sẽ phản hồi sớm nhất qua email!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+                form.reset();
+                form.classList.remove('was-validated');
+            })
+            .catch(error => {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        Có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại sau!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+                console.error("Error:", error);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane me-2"></i>Gửi thư liên hệ`;
+            });
+        });
+    </script>
+</body>
+</html>
